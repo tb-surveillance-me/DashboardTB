@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Dashboard Tracing TB CKG</title>
+  <title>Dashboard Tracing TBCKG</title>
   <link rel="icon" type="image/png" href="./favicon_f44d1301.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -342,9 +342,11 @@
 
 
     .brand-subtitle {
-      display: inline-flex;
+      display: flex;
       align-items: center;
       gap: 6px;
+      min-width: 0;
+      padding-left: 3px;
       font-size: 11px;
       font-weight: 600;
       letter-spacing: 0.02em;
@@ -442,8 +444,9 @@
       padding: 3px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-strong);
-      background: var(--surface-subtle);
+      background: var(--surface);
       flex-shrink: 0;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
 
 
@@ -464,20 +467,22 @@
 
 
     .theme-toggle-btn:hover {
-      color: var(--text-main);
+      background: var(--primary-light);
+      color: var(--primary-text);
     }
 
 
     .theme-toggle-btn.is-active {
-      background: var(--surface);
+      background: var(--primary-light);
       color: var(--primary-text);
       box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
     }
 
 
     html.dark .theme-toggle-btn.is-active {
-      background: #334155;
-      color: var(--brand-cyan);
+      background: var(--primary-light);
+      color: var(--primary-text);
+      box-shadow: 0 1px 2px rgba(2, 6, 23, 0.35);
     }
 
 
@@ -627,7 +632,7 @@
       top: calc(100% + 10px);
       right: 0;
       width: max-content;
-      min-width: 224px;
+      min-width: 196px;
       max-width: calc(100vw - 24px);
       z-index: 60;
       background: var(--header-glass);
@@ -635,7 +640,7 @@
       -webkit-backdrop-filter: blur(16px) saturate(140%);
       border: 1px solid var(--border-strong);
       border-radius: 14px;
-      padding: 10px 12px;
+      padding: 8px 10px;
       box-shadow: 0 20px 38px -10px rgba(15, 23, 42, 0.18), 0 6px 14px -4px rgba(15, 23, 42, 0.08);
       opacity: 0;
       visibility: hidden;
@@ -670,8 +675,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 18px;
-      padding: 5px 4px;
+      gap: 12px;
+      padding: 4px 2px;
       background: transparent;
       border: none;
     }
@@ -698,10 +703,10 @@
     .drawer-actions .nav-btn,
     .drawer-actions .refresh-btn {
       width: 100%;
-      min-height: 36px;
+      min-height: 34px;
       justify-content: flex-start;
-      gap: 8px;
-      padding: 7px 14px;
+      gap: 7px;
+      padding: 6px 11px;
       font-size: 12.5px;
       white-space: nowrap;
       border-radius: var(--radius-sm);
@@ -818,13 +823,13 @@
 
 
     .combo-input.is-national {
-      color: var(--emerald-text);
+      color: var(--primary-text);
       font-weight: 700;
     }
 
 
     #provinceCombo .combo-option.is-all {
-      color: var(--emerald-text);
+      color: var(--primary-text);
     }
 
 
@@ -1052,7 +1057,7 @@
       margin-top: 6px;
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
-      font-size: clamp(17px, 1.35vw, 21px);
+      font-size: clamp(20px, 1.65vw, 25px);
       font-weight: 700;
       letter-spacing: -0.02em;
       color: var(--text-main);
@@ -1064,7 +1069,7 @@
     .kpi-card.highlight .kpi-value {
       width: auto;
       margin-top: 0;
-      font-size: clamp(22px, 2vw, 28px);
+      font-size: clamp(26px, 2.4vw, 33px);
       font-weight: 800;
       color: var(--primary-text);
     }
@@ -1075,11 +1080,85 @@
     }
 
 
+    /* Simple Header View Tabs (Peta | Peringkat | Rincian) */
+    .view-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+
+    .view-tab-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 12px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
+      touch-action: manipulation;
+    }
+
+
+    .view-tab-btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+
+    .view-tab-btn:hover {
+      background: var(--primary-light);
+      color: var(--primary-text);
+    }
+
+
+    .view-tab-btn.is-active {
+      background: var(--primary-light);
+      color: var(--primary-text);
+    }
+
+
+    .view-tabs-mobile {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 16px 8px;
+      border-top: 1px solid var(--border);
+      overflow-x: auto;
+    }
+
+
+    .view-tabs-mobile .view-tab-btn {
+      flex: 1 1 0;
+      height: 32px;
+      padding: 0 10px;
+      font-size: 12.5px;
+    }
+
+
+    .tab-panel.is-hidden {
+      display: none !important;
+    }
+
+
     /* Secondary Panels (Ranking & Target) */
     .panels {
       display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
       gap: 16px;
+      align-items: start;
     }
 
 
@@ -1286,9 +1365,197 @@
     }
 
 
+    .rank-chart-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+
+    .rank-chart-head .panel-title {
+      margin: 0 0 2px;
+    }
+
+
+    .rank-chart-sub {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+
+    .rank-limit-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      flex-shrink: 0;
+    }
+
+
+    .rank-limit-btn {
+      padding: 4px 9px;
+      border: none;
+      border-radius: 5px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+
+    .rank-limit-btn:hover {
+      color: var(--primary-text);
+    }
+
+
+    .rank-limit-btn.is-active {
+      background: var(--surface);
+      color: var(--primary-text);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+
     #ranking {
-      max-height: 280px;
+      max-height: 460px;
       padding-right: 6px;
+    }
+
+
+    .rank-chart-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+
+    .rank-bar-item {
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+
+    .rank-bar-item:hover {
+      border-color: var(--primary-border);
+      background: var(--primary-light);
+    }
+
+
+    .rank-bar-item.is-top-1 {
+      border-color: var(--primary-border);
+    }
+
+
+    .rank-bar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+      font-size: 12.5px;
+    }
+
+
+    .rank-bar-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-strong);
+      flex-shrink: 0;
+    }
+
+
+    .rank-bar-item.is-top-1 .rank-badge {
+      background: var(--brand-teal);
+      border-color: var(--brand-teal);
+      color: #ffffff;
+    }
+
+
+    .rank-bar-item.is-top-2 .rank-badge,
+    .rank-bar-item.is-top-3 .rank-badge {
+      background: var(--primary-light);
+      border-color: var(--primary-border);
+      color: var(--primary-text);
+    }
+
+
+    .rank-name {
+      color: var(--text-main);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+
+    .rank-meta {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+
+    .rank-val {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+
+    .rank-share {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+
+    .rank-track {
+      height: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+
+    .rank-fill {
+      display: block;
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--brand-cyan), var(--brand-mint), var(--brand-teal));
+      transition: width 0.35s ease;
     }
 
 
@@ -1555,11 +1822,17 @@
       min-width: 0;
       margin-left: 7px;
       font-size: 12px;
-      font-weight: 500;
+      font-weight: 400;
       letter-spacing: -0.01em;
       line-height: 1.25;
       color: var(--text-secondary);
       transition: color 0.15s ease;
+    }
+
+
+    #columnToggles,
+    #columnToggles * {
+      font-weight: 400 !important;
     }
 
 
@@ -1629,6 +1902,7 @@
     table.data-table {
       border-collapse: separate;
       border-spacing: 0;
+      table-layout: fixed;
       width: 100%;
       font-size: 12px;
     }
@@ -1636,9 +1910,13 @@
 
     table.data-table th,
     table.data-table td {
-      padding: 8px 12px;
+      padding: 8px 10px;
       border-bottom: 1px solid var(--border);
       border-right: 1px solid var(--border);
+      width: 126px;
+      min-width: 126px;
+      max-width: 126px;
+      box-sizing: border-box;
     }
 
 
@@ -1664,7 +1942,9 @@
       color: var(--text-main);
       white-space: normal;
       line-height: 1.3;
-      min-width: 140px;
+      width: 164px;
+      min-width: 164px;
+      max-width: 164px;
     }
 
 
@@ -1676,13 +1956,15 @@
       padding: 0;
       vertical-align: middle;
       text-align: center;
-      white-space: nowrap;
+      white-space: normal;
       user-select: none;
     }
 
 
     table.data-table th.col-text {
-      min-width: 142px;
+      width: 164px;
+      min-width: 164px;
+      max-width: 164px;
       text-align: left;
     }
 
@@ -1724,25 +2006,33 @@
     button.sort {
       margin: 0;
       width: 100%;
+      min-height: 44px;
       background: transparent;
       color: var(--text-secondary);
       font-family: var(--font-sans);
       font-size: 11px;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      line-height: 1.2;
+      letter-spacing: 0.03em;
+      line-height: 1.25;
       text-align: center;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      padding: 9px 12px;
+      gap: 4px;
+      padding: 8px 8px;
       border: 0;
       border-radius: 0;
-      white-space: nowrap;
+      white-space: normal;
+      word-break: normal;
+      overflow-wrap: break-word;
       cursor: pointer;
       transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    button.sort .th-label {
+      display: inline-block;
+      min-width: 0;
     }
 
 
@@ -1802,6 +2092,16 @@
       }
       .cards {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+
+    @media (max-width: 1120px) {
+      .header-inner > .view-tabs {
+        display: none;
+      }
+      .view-tabs-mobile {
+        display: flex;
       }
     }
 
@@ -1868,7 +2168,7 @@
         min-height: 78px;
       }
       .kpi-card.highlight .kpi-value {
-        font-size: 21px;
+        font-size: 24px;
       }
       table.data-table th.sticky-col-1,
       table.data-table td.sticky-col-1 {
@@ -1905,13 +2205,42 @@
     <div class="header-inner">
       <div class="header-left">
         <div class="brand-lockup">
-          <img src="./favicon_f44d1301.png" alt="Logo Dashboard Tracing TB CKG" class="brand-logo">
+          <img src="./favicon_f44d1301.png" alt="Logo Dashboard Tracing TBCKG" class="brand-logo">
           <div class="brand-text">
-            <h1 id="headerTitle" class="brand-title">Dashboard Tracing TB <span class="brand-accent">CKG</span></h1>
+            <h1 id="headerTitle" class="brand-title">Dashboard Tracing <span class="brand-accent">TBCKG</span></h1>
             <small id="date" class="brand-subtitle">Memuat data...</small>
           </div>
         </div>
       </div>
+
+
+      <nav class="view-tabs" role="tablist" aria-label="Menu tampilan dashboard">
+        <button id="tabBtnPeta" type="button" class="view-tab-btn is-active" role="tab" aria-selected="true" aria-controls="panelPeta" data-tab="peta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon>
+            <line x1="9" y1="3" x2="9" y2="18"></line>
+            <line x1="15" y1="6" x2="15" y2="21"></line>
+          </svg>
+          <span class="view-tab-label">Peta</span>
+        </button>
+        <button id="tabBtnPeringkat" type="button" class="view-tab-btn" role="tab" aria-selected="false" aria-controls="panelPeringkat" data-tab="peringkat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+          <span class="view-tab-label">Peringkat</span>
+        </button>
+        <button id="tabBtnRincian" type="button" class="view-tab-btn" role="tab" aria-selected="false" aria-controls="panelRincian" data-tab="rincian">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+            <line x1="3" y1="9" x2="21" y2="9"></line>
+            <line x1="3" y1="15" x2="21" y2="15"></line>
+            <line x1="9" y1="9" x2="9" y2="21"></line>
+          </svg>
+          <span class="view-tab-label">Rincian</span>
+        </button>
+      </nav>
 
 
       <!-- Desktop Top-Right Actions -->
@@ -2026,6 +2355,33 @@
         </div>
       </div>
     </div>
+    <nav class="view-tabs view-tabs-mobile" role="tablist" aria-label="Menu tampilan dashboard">
+      <button type="button" class="view-tab-btn is-active" role="tab" aria-selected="true" aria-controls="panelPeta" data-tab="peta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon>
+          <line x1="9" y1="3" x2="9" y2="18"></line>
+          <line x1="15" y1="6" x2="15" y2="21"></line>
+        </svg>
+        <span class="view-tab-label">Peta</span>
+      </button>
+      <button type="button" class="view-tab-btn" role="tab" aria-selected="false" aria-controls="panelPeringkat" data-tab="peringkat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="20" x2="18" y2="10"></line>
+          <line x1="12" y1="20" x2="12" y2="4"></line>
+          <line x1="6" y1="20" x2="6" y2="14"></line>
+        </svg>
+        <span class="view-tab-label">Peringkat</span>
+      </button>
+      <button type="button" class="view-tab-btn" role="tab" aria-selected="false" aria-controls="panelRincian" data-tab="rincian">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+          <line x1="3" y1="9" x2="21" y2="9"></line>
+          <line x1="3" y1="15" x2="21" y2="15"></line>
+          <line x1="9" y1="9" x2="9" y2="21"></line>
+        </svg>
+        <span class="view-tab-label">Rincian</span>
+      </button>
+    </nav>
   </header>
 
 
@@ -2077,7 +2433,7 @@
 
 
     <main>
-      <div class="hero-grid">
+      <div id="panelPeta" class="hero-grid tab-panel" role="tabpanel" aria-labelledby="tabBtnPeta">
         <section class="card-panel">
           <div class="map-head">
             <h2 id="mapHeading" class="panel-title">Distribusi</h2>
@@ -2102,9 +2458,18 @@
       </div>
 
 
-      <div class="panels">
+      <div id="panelPeringkat" class="panels tab-panel is-hidden" role="tabpanel" aria-labelledby="tabBtnPeringkat">
         <section class="card-panel">
-          <h2 id="rankingHeading" class="panel-title">Peringkat wilayah</h2>
+          <div class="rank-chart-head">
+            <div>
+              <h2 id="rankingHeading" class="panel-title">Peringkat wilayah</h2>
+              <small id="rankingSubheading" class="rank-chart-sub">Grafik kinerja wilayah berdasarkan indikator terpilih.</small>
+            </div>
+            <div class="rank-limit-group" role="group" aria-label="Batas tampilan grafik">
+              <button id="rankLimitTop10" type="button" class="rank-limit-btn is-active" data-limit="10">Top 10</button>
+              <button id="rankLimitAll" type="button" class="rank-limit-btn" data-limit="0">Semua</button>
+            </div>
+          </div>
           <div class="scroll" id="ranking"></div>
         </section>
 
@@ -2117,7 +2482,7 @@
       </div>
 
 
-      <section class="card-panel">
+      <section id="panelRincian" class="card-panel tab-panel is-hidden" role="tabpanel" aria-labelledby="tabBtnRincian">
         <div class="tabletop">
           <div>
             <h2 id="tableHeading" class="panel-title">Rincian wilayah</h2>
@@ -2158,8 +2523,8 @@
 
     const I18N = {
       id: {
-        pageTitle: 'Dashboard Tracing TB CKG',
-        headerTitleHtml: 'Dashboard Tracing TB <span class="brand-accent">CKG</span>',
+        pageTitle: 'Dashboard Tracing TBCKG',
+        headerTitleHtml: 'Dashboard Tracing <span class="brand-accent">TBCKG</span>',
         headerTitlePlain: 'Dashboard Tracing TB Terintegrasi CKG',
         loadingData: 'Memuat data...',
         loadingLatest: 'Memuat data terbaru...',
@@ -2198,7 +2563,13 @@
         mapLegendSuffix: '- Abu-abu: data tidak tersedia / nama tidak cocok',
         mapUnavailable: msg => `Peta tidak tersedia: ${msg}. Gunakan tabel rincian wilayah.`,
         leafletUnavailable: 'Leaflet tidak tersedia. Periksa koneksi internet.',
+        tabPeta: 'Peta',
+        tabPeringkat: 'Peringkat',
+        tabRincian: 'Rincian',
         rankingHeading: 'Peringkat wilayah',
+        rankingSubheading: 'Grafik kinerja wilayah berdasarkan indikator terpilih.',
+        rankTop10: 'Top 10',
+        rankAll: 'Semua',
         targetHeading: 'Capaian target tracing',
         targetNote: 'Sumber: Capaian Lokus; seluruh populasi sesuai definisi sumber.',
         targetDistrictUnavailable: 'Target kabupaten/kota tidak tersedia.',
@@ -2237,8 +2608,8 @@
         excelError: msg => `Gagal mengunduh file Excel: ${msg}`
       },
       en: {
-        pageTitle: 'TB Tracing CKG Dashboard',
-        headerTitleHtml: 'TB Tracing <span class="brand-accent">CKG</span> Dashboard',
+        pageTitle: 'TBCKG Tracing Dashboard',
+        headerTitleHtml: '<span class="brand-accent">TBCKG</span> Tracing Dashboard',
         headerTitlePlain: 'Integrated CKG TB Tracing Dashboard',
         loadingData: 'Loading data...',
         loadingLatest: 'Loading latest data...',
@@ -2277,7 +2648,13 @@
         mapLegendSuffix: '- Gray: data unavailable / unmatched name',
         mapUnavailable: msg => `Map unavailable: ${msg}. Use the regional breakdown table.`,
         leafletUnavailable: 'Leaflet is unavailable. Please check your internet connection.',
+        tabPeta: 'Map',
+        tabPeringkat: 'Ranking',
+        tabRincian: 'Details',
         rankingHeading: 'Regional ranking',
+        rankingSubheading: 'Regional performance chart for the selected indicator.',
+        rankTop10: 'Top 10',
+        rankAll: 'All',
         targetHeading: 'Tracing target achievement',
         targetNote: 'Source: Locus Achievement; total population per source definition.',
         targetDistrictUnavailable: 'District/city targets are unavailable.',
@@ -2323,6 +2700,7 @@
 
 
     let db, relationRows = [], exportRows = [], tableRows = [], tableShortHeaders = [], hiddenColumns = new Set(), sortColIdx = 0, sortDir = 1;
+    let activeTab = 'peta', rankLimit = 10;
     let clickedProvince = null, clickedDistrict = null;
     let leafletMap, layer, currentMatchFn, currentColorFn, currentValsMap, currentFitBounds = null, mapResizeObserver = null, boundaryCache = {}, pending = {}, mapRun = 0, lastExtent = '';
 
@@ -2460,7 +2838,15 @@
       }
 
 
+      const tabLabels = { peta: tr.tabPeta, peringkat: tr.tabPeringkat, rincian: tr.tabRincian };
+      document.querySelectorAll('.view-tab-btn[data-tab]').forEach(btn => {
+        const lbl = btn.querySelector('.view-tab-label');
+        if (lbl && tabLabels[btn.dataset.tab]) lbl.textContent = tabLabels[btn.dataset.tab];
+      });
       $('rankingHeading').textContent = tr.rankingHeading;
+      $('rankingSubheading').textContent = tr.rankingSubheading;
+      $('rankLimitTop10').textContent = tr.rankTop10;
+      $('rankLimitAll').textContent = tr.rankAll;
       $('targetHeading').textContent = tr.targetHeading;
       $('targetNote').textContent = tr.targetNote;
       $('tableHeading').textContent = tr.tableHeading;
@@ -2940,7 +3326,7 @@
       const grouped = groupRows(rows, p ? 'd' : 'p', g)
         .map(x => ({ name: x.name, v: values(x.a, f)[mi] }))
         .sort((a, b) => (b.v ?? -1) - (a.v ?? -1));
-      $('ranking').innerHTML = bars(grouped, Math.max(1, ...grouped.map(x => x.v || 0)));
+      renderRankingChart(grouped, mi >= f.labels.length);
 
 
       const ts = db.targets.filter(x => !p || x.p === p || keyNorm(x.p) === keyNorm(p));
@@ -3090,7 +3476,8 @@
           const fullLabel = fullHeaders[i];
           const cls = [i < 2 ? 'col-text' : '', i === 0 ? 'sticky-col-1' : ''].filter(Boolean).join(' ');
           const clsAttr = cls ? ' class="' + cls + '"' : '';
-          return '<th' + clsAttr + ' aria-sort="' + (i === col ? (sortDir === 1 ? 'ascending' : 'descending') : 'none') + '"><button class="sort" data-col="' + i + '" title="' + esc(fullLabel) + '">' + esc(shortLabel) + ' <span>' + (i === col ? (sortDir === 1 ? '▲' : '▼') : '⇅') + '</span></button></th>';
+          const formattedHeader = esc(shortLabel).replace(/\//g, '/<wbr>');
+          return '<th' + clsAttr + ' aria-sort="' + (i === col ? (sortDir === 1 ? 'ascending' : 'descending') : 'none') + '"><button class="sort" data-col="' + i + '" title="' + esc(fullLabel) + '"><span class="th-label">' + formattedHeader + '</span> <span>' + (i === col ? (sortDir === 1 ? '▲' : '▼') : '⇅') + '</span></button></th>';
         }).join('') +
         '</tr></thead><tbody>' +
         rows.map(r => '<tr>' + visibleIndices.map(i => {
@@ -3111,6 +3498,74 @@
       drawTable();
     });
     $('search').addEventListener('input', drawTable);
+
+
+    function renderRankingChart(grouped, isPercentMetric) {
+      const visible = rankLimit > 0 ? grouped.slice(0, rankLimit) : grouped;
+      const maxVal = Math.max(1, ...grouped.map(x => x.v || 0));
+      const totalVal = grouped.reduce((acc, x) => acc + (x.v || 0), 0);
+      $('ranking').innerHTML = '<div class="rank-chart-list">' + visible.map((x, idx) => {
+        const rank = idx + 1;
+        const val = x.v;
+        const widthPct = Math.max(0, Math.min(100, ((val || 0) / maxVal) * 100));
+        const sharePct = !isPercentMetric && totalVal > 0 && val != null ? pct(val, totalVal) : null;
+        const valText = fmt(val) + (isPercentMetric && val != null ? '%' : '');
+        const topCls = rank <= 3 ? ' is-top-' + rank : '';
+        return '<div class="rank-bar-item' + topCls + '" title="' + esc(x.name + ': ' + valText) + '">' +
+          '<div class="rank-bar-row">' +
+            '<div class="rank-bar-left">' +
+              '<span class="rank-badge">#' + rank + '</span>' +
+              '<span class="rank-name">' + esc(x.name) + '</span>' +
+            '</div>' +
+            '<div class="rank-meta">' +
+              '<span class="rank-val">' + esc(valText) + '</span>' +
+              (sharePct != null ? '<span class="rank-share">(' + fmt(sharePct) + '%)</span>' : '') +
+            '</div>' +
+          '</div>' +
+          '<div class="rank-track"><i class="rank-fill" style="width:' + widthPct + '%"></i></div>' +
+        '</div>';
+      }).join('') + '</div>';
+    }
+
+
+    function setActiveTab(tab) {
+      activeTab = tab;
+      const mapPanel = $('panelPeta');
+      const rankPanel = $('panelPeringkat');
+      const detailPanel = $('panelRincian');
+      mapPanel.classList.toggle('is-hidden', tab !== 'peta');
+      rankPanel.classList.toggle('is-hidden', tab !== 'peringkat');
+      detailPanel.classList.toggle('is-hidden', tab !== 'rincian');
+
+      document.querySelectorAll('.view-tab-btn[data-tab]').forEach(btn => {
+        const isCurrent = btn.dataset.tab === tab;
+        btn.classList.toggle('is-active', isCurrent);
+        btn.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+      });
+
+      if (tab === 'peta' && leafletMap) {
+        requestAnimationFrame(() => {
+          leafletMap.invalidateSize({ animate: false });
+          if (currentFitBounds) fitMapTightly(currentFitBounds);
+        });
+      }
+    }
+
+
+    document.querySelectorAll('.view-tab-btn[data-tab]').forEach(btn => {
+      btn.addEventListener('click', () => setActiveTab(btn.dataset.tab));
+    });
+
+
+    document.querySelectorAll('.rank-limit-btn[data-limit]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        rankLimit = Number(btn.dataset.limit);
+        document.querySelectorAll('.rank-limit-btn[data-limit]').forEach(b => {
+          b.classList.toggle('is-active', b === btn);
+        });
+        if (db) render(false);
+      });
+    });
 
 
     $('refresh').onclick = load;
