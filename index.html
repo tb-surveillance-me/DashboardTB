@@ -1080,79 +1080,6 @@
     }
 
 
-    /* Simple Header View Tabs (Peta | Peringkat | Rincian) */
-    .view-tabs {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      flex-shrink: 0;
-    }
-
-
-    .view-tab-btn {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      height: 34px;
-      padding: 0 12px;
-      border: none;
-      border-radius: var(--radius-sm);
-      background: transparent;
-      color: var(--text-secondary);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background-color 0.15s ease, color 0.15s ease;
-      touch-action: manipulation;
-    }
-
-
-    .view-tab-btn svg {
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0;
-    }
-
-
-    .view-tab-btn:hover {
-      background: var(--primary-light);
-      color: var(--primary-text);
-    }
-
-
-    .view-tab-btn.is-active {
-      background: var(--primary-light);
-      color: var(--primary-text);
-    }
-
-
-    .view-tabs-mobile {
-      display: none;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 16px 8px;
-      border-top: 1px solid var(--border);
-      overflow-x: auto;
-    }
-
-
-    .view-tabs-mobile .view-tab-btn {
-      flex: 1 1 0;
-      height: 32px;
-      padding: 0 10px;
-      font-size: 12.5px;
-    }
-
-
-    .tab-panel.is-hidden {
-      display: none !important;
-    }
-
-
     /* Secondary Panels (Ranking & Target) */
     .panels {
       display: grid;
@@ -1387,41 +1314,36 @@
     }
 
 
-    .rank-limit-group {
+    .rank-sort-btn {
       display: inline-flex;
       align-items: center;
-      gap: 2px;
-      padding: 2px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
-      background: var(--surface-subtle);
-      flex-shrink: 0;
-    }
-
-
-    .rank-limit-btn {
-      padding: 4px 9px;
-      border: none;
-      border-radius: 5px;
-      background: transparent;
-      color: var(--text-secondary);
+      gap: 5px;
+      padding: 4px 10px;
       font-family: inherit;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-
-    .rank-limit-btn:hover {
-      color: var(--primary-text);
-    }
-
-
-    .rank-limit-btn.is-active {
+      border-radius: 6px;
       background: var(--surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-strong);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+      touch-action: manipulation;
+    }
+
+
+    .rank-sort-btn:hover {
+      background: var(--primary-light);
+      border-color: var(--primary-border);
       color: var(--primary-text);
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+
+    .rank-sort-btn svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
     }
 
 
@@ -2096,16 +2018,6 @@
     }
 
 
-    @media (max-width: 1120px) {
-      .header-inner > .view-tabs {
-        display: none;
-      }
-      .view-tabs-mobile {
-        display: flex;
-      }
-    }
-
-
     /* Collapse all top-right header controls into hamburger menu on Tablet & Mobile */
     @media (max-width: 991px) {
       .header-inner {
@@ -2212,35 +2124,6 @@
           </div>
         </div>
       </div>
-
-
-      <nav class="view-tabs" role="tablist" aria-label="Menu tampilan dashboard">
-        <button id="tabBtnPeta" type="button" class="view-tab-btn is-active" role="tab" aria-selected="true" aria-controls="panelPeta" data-tab="peta">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon>
-            <line x1="9" y1="3" x2="9" y2="18"></line>
-            <line x1="15" y1="6" x2="15" y2="21"></line>
-          </svg>
-          <span class="view-tab-label">Peta</span>
-        </button>
-        <button id="tabBtnPeringkat" type="button" class="view-tab-btn" role="tab" aria-selected="false" aria-controls="panelPeringkat" data-tab="peringkat">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="18" y1="20" x2="18" y2="10"></line>
-            <line x1="12" y1="20" x2="12" y2="4"></line>
-            <line x1="6" y1="20" x2="6" y2="14"></line>
-          </svg>
-          <span class="view-tab-label">Peringkat</span>
-        </button>
-        <button id="tabBtnRincian" type="button" class="view-tab-btn" role="tab" aria-selected="false" aria-controls="panelRincian" data-tab="rincian">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
-            <line x1="3" y1="9" x2="21" y2="9"></line>
-            <line x1="3" y1="15" x2="21" y2="15"></line>
-            <line x1="9" y1="9" x2="9" y2="21"></line>
-          </svg>
-          <span class="view-tab-label">Rincian</span>
-        </button>
-      </nav>
 
 
       <!-- Desktop Top-Right Actions -->
@@ -2355,33 +2238,6 @@
         </div>
       </div>
     </div>
-    <nav class="view-tabs view-tabs-mobile" role="tablist" aria-label="Menu tampilan dashboard">
-      <button type="button" class="view-tab-btn is-active" role="tab" aria-selected="true" aria-controls="panelPeta" data-tab="peta">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon>
-          <line x1="9" y1="3" x2="9" y2="18"></line>
-          <line x1="15" y1="6" x2="15" y2="21"></line>
-        </svg>
-        <span class="view-tab-label">Peta</span>
-      </button>
-      <button type="button" class="view-tab-btn" role="tab" aria-selected="false" aria-controls="panelPeringkat" data-tab="peringkat">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="18" y1="20" x2="18" y2="10"></line>
-          <line x1="12" y1="20" x2="12" y2="4"></line>
-          <line x1="6" y1="20" x2="6" y2="14"></line>
-        </svg>
-        <span class="view-tab-label">Peringkat</span>
-      </button>
-      <button type="button" class="view-tab-btn" role="tab" aria-selected="false" aria-controls="panelRincian" data-tab="rincian">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="3" y="3" width="18" height="18" rx="2"></rect>
-          <line x1="3" y1="9" x2="21" y2="9"></line>
-          <line x1="3" y1="15" x2="21" y2="15"></line>
-          <line x1="9" y1="9" x2="9" y2="21"></line>
-        </svg>
-        <span class="view-tab-label">Rincian</span>
-      </button>
-    </nav>
   </header>
 
 
@@ -2433,7 +2289,7 @@
 
 
     <main>
-      <div id="panelPeta" class="hero-grid tab-panel" role="tabpanel" aria-labelledby="tabBtnPeta">
+      <div id="panelPeta" class="hero-grid">
         <section class="card-panel">
           <div class="map-head">
             <h2 id="mapHeading" class="panel-title">Distribusi</h2>
@@ -2458,17 +2314,21 @@
       </div>
 
 
-      <div id="panelPeringkat" class="panels tab-panel is-hidden" role="tabpanel" aria-labelledby="tabBtnPeringkat">
+      <div id="panelPeringkat" class="panels">
         <section class="card-panel">
           <div class="rank-chart-head">
             <div>
               <h2 id="rankingHeading" class="panel-title">Peringkat wilayah</h2>
               <small id="rankingSubheading" class="rank-chart-sub">Grafik kinerja wilayah berdasarkan indikator terpilih.</small>
             </div>
-            <div class="rank-limit-group" role="group" aria-label="Batas tampilan grafik">
-              <button id="rankLimitTop10" type="button" class="rank-limit-btn is-active" data-limit="10">Top 10</button>
-              <button id="rankLimitAll" type="button" class="rank-limit-btn" data-limit="0">Semua</button>
-            </div>
+            <button id="rankSortBtn" type="button" class="rank-sort-btn" aria-label="Urutan: tertinggi ke terendah (klik untuk balik)" title="Urutan: tertinggi ke terendah (klik untuk balik)">
+              <span id="rankSortLabel">Urutkan</span>
+              <svg id="rankSortIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 6h18"/>
+                <path d="M6 12h12"/>
+                <path d="M9 18h6"/>
+              </svg>
+            </button>
           </div>
           <div class="scroll" id="ranking"></div>
         </section>
@@ -2482,7 +2342,7 @@
       </div>
 
 
-      <section id="panelRincian" class="card-panel tab-panel is-hidden" role="tabpanel" aria-labelledby="tabBtnRincian">
+      <section id="panelRincian" class="card-panel">
         <div class="tabletop">
           <div>
             <h2 id="tableHeading" class="panel-title">Rincian wilayah</h2>
@@ -2563,13 +2423,11 @@
         mapLegendSuffix: '- Abu-abu: data tidak tersedia / nama tidak cocok',
         mapUnavailable: msg => `Peta tidak tersedia: ${msg}. Gunakan tabel rincian wilayah.`,
         leafletUnavailable: 'Leaflet tidak tersedia. Periksa koneksi internet.',
-        tabPeta: 'Peta',
-        tabPeringkat: 'Peringkat',
-        tabRincian: 'Rincian',
         rankingHeading: 'Peringkat wilayah',
         rankingSubheading: 'Grafik kinerja wilayah berdasarkan indikator terpilih.',
-        rankTop10: 'Top 10',
-        rankAll: 'Semua',
+        rankSortLabel: 'Urutkan',
+        rankSortDescTitle: 'Urutan: tertinggi ke terendah (klik untuk balik)',
+        rankSortAscTitle: 'Urutan: terendah ke tertinggi (klik untuk balik)',
         targetHeading: 'Capaian target tracing',
         targetNote: 'Sumber: Capaian Lokus; seluruh populasi sesuai definisi sumber.',
         targetDistrictUnavailable: 'Target kabupaten/kota tidak tersedia.',
@@ -2648,13 +2506,11 @@
         mapLegendSuffix: '- Gray: data unavailable / unmatched name',
         mapUnavailable: msg => `Map unavailable: ${msg}. Use the regional breakdown table.`,
         leafletUnavailable: 'Leaflet is unavailable. Please check your internet connection.',
-        tabPeta: 'Map',
-        tabPeringkat: 'Ranking',
-        tabRincian: 'Details',
         rankingHeading: 'Regional ranking',
         rankingSubheading: 'Regional performance chart for the selected indicator.',
-        rankTop10: 'Top 10',
-        rankAll: 'All',
+        rankSortLabel: 'Sort',
+        rankSortDescTitle: 'Order: highest to lowest (click to reverse)',
+        rankSortAscTitle: 'Order: lowest to highest (click to reverse)',
         targetHeading: 'Tracing target achievement',
         targetNote: 'Source: Locus Achievement; total population per source definition.',
         targetDistrictUnavailable: 'District/city targets are unavailable.',
@@ -2700,7 +2556,7 @@
 
 
     let db, relationRows = [], exportRows = [], tableRows = [], tableShortHeaders = [], hiddenColumns = new Set(), sortColIdx = 0, sortDir = 1;
-    let activeTab = 'peta', rankLimit = 10;
+    let rankSort = 'desc';
     let clickedProvince = null, clickedDistrict = null;
     let leafletMap, layer, currentMatchFn, currentColorFn, currentValsMap, currentFitBounds = null, mapResizeObserver = null, boundaryCache = {}, pending = {}, mapRun = 0, lastExtent = '';
 
@@ -2838,15 +2694,9 @@
       }
 
 
-      const tabLabels = { peta: tr.tabPeta, peringkat: tr.tabPeringkat, rincian: tr.tabRincian };
-      document.querySelectorAll('.view-tab-btn[data-tab]').forEach(btn => {
-        const lbl = btn.querySelector('.view-tab-label');
-        if (lbl && tabLabels[btn.dataset.tab]) lbl.textContent = tabLabels[btn.dataset.tab];
-      });
       $('rankingHeading').textContent = tr.rankingHeading;
       $('rankingSubheading').textContent = tr.rankingSubheading;
-      $('rankLimitTop10').textContent = tr.rankTop10;
-      $('rankLimitAll').textContent = tr.rankAll;
+      updateRankSortButton();
       $('targetHeading').textContent = tr.targetHeading;
       $('targetNote').textContent = tr.targetNote;
       $('tableHeading').textContent = tr.tableHeading;
@@ -3500,18 +3350,46 @@
     $('search').addEventListener('input', drawTable);
 
 
+    const RANK_SORT_SVGS = {
+      desc: '<path d="M3 6h18"/><path d="M6 12h12"/><path d="M9 18h6"/>',
+      asc: '<path d="M9 6h6"/><path d="M6 12h12"/><path d="M3 18h18"/>'
+    };
+
+    function updateRankSortButton() {
+      const btn = $('rankSortBtn');
+      if (!btn) return;
+      const tr = tStr();
+      const isAsc = rankSort === 'asc';
+      const titleText = isAsc ? tr.rankSortAscTitle : tr.rankSortDescTitle;
+      const lbl = $('rankSortLabel');
+      const icon = $('rankSortIcon');
+      if (lbl) lbl.textContent = tr.rankSortLabel;
+      if (icon) icon.innerHTML = isAsc ? RANK_SORT_SVGS.asc : RANK_SORT_SVGS.desc;
+      btn.setAttribute('title', titleText);
+      btn.setAttribute('aria-label', titleText);
+    }
+
+
     function renderRankingChart(grouped, isPercentMetric) {
-      const visible = rankLimit > 0 ? grouped.slice(0, rankLimit) : grouped;
+      const ranked = grouped.map((x, idx) => ({ ...x, rank: idx + 1 }));
+      const ordered = rankSort === 'asc'
+        ? [...ranked].sort((a, b) => {
+            if (a.v == null && b.v == null) return 0;
+            if (a.v == null) return 1;
+            if (b.v == null) return -1;
+            return a.v - b.v;
+          })
+        : ranked;
       const maxVal = Math.max(1, ...grouped.map(x => x.v || 0));
       const totalVal = grouped.reduce((acc, x) => acc + (x.v || 0), 0);
-      $('ranking').innerHTML = '<div class="rank-chart-list">' + visible.map((x, idx) => {
-        const rank = idx + 1;
+      $('ranking').innerHTML = '<div class="rank-chart-list">' + ordered.map(x => {
+        const rank = x.rank;
         const val = x.v;
         const widthPct = Math.max(0, Math.min(100, ((val || 0) / maxVal) * 100));
         const sharePct = !isPercentMetric && totalVal > 0 && val != null ? pct(val, totalVal) : null;
         const valText = fmt(val) + (isPercentMetric && val != null ? '%' : '');
         const topCls = rank <= 3 ? ' is-top-' + rank : '';
-        return '<div class="rank-bar-item' + topCls + '" title="' + esc(x.name + ': ' + valText) + '">' +
+        return '<div class="rank-bar-item' + topCls + '" title="' + esc('#' + rank + ' ' + x.name + ': ' + valText) + '">' +
           '<div class="rank-bar-row">' +
             '<div class="rank-bar-left">' +
               '<span class="rank-badge">#' + rank + '</span>' +
@@ -3528,43 +3406,10 @@
     }
 
 
-    function setActiveTab(tab) {
-      activeTab = tab;
-      const mapPanel = $('panelPeta');
-      const rankPanel = $('panelPeringkat');
-      const detailPanel = $('panelRincian');
-      mapPanel.classList.toggle('is-hidden', tab !== 'peta');
-      rankPanel.classList.toggle('is-hidden', tab !== 'peringkat');
-      detailPanel.classList.toggle('is-hidden', tab !== 'rincian');
-
-      document.querySelectorAll('.view-tab-btn[data-tab]').forEach(btn => {
-        const isCurrent = btn.dataset.tab === tab;
-        btn.classList.toggle('is-active', isCurrent);
-        btn.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
-      });
-
-      if (tab === 'peta' && leafletMap) {
-        requestAnimationFrame(() => {
-          leafletMap.invalidateSize({ animate: false });
-          if (currentFitBounds) fitMapTightly(currentFitBounds);
-        });
-      }
-    }
-
-
-    document.querySelectorAll('.view-tab-btn[data-tab]').forEach(btn => {
-      btn.addEventListener('click', () => setActiveTab(btn.dataset.tab));
-    });
-
-
-    document.querySelectorAll('.rank-limit-btn[data-limit]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        rankLimit = Number(btn.dataset.limit);
-        document.querySelectorAll('.rank-limit-btn[data-limit]').forEach(b => {
-          b.classList.toggle('is-active', b === btn);
-        });
-        if (db) render(false);
-      });
+    $('rankSortBtn')?.addEventListener('click', () => {
+      rankSort = rankSort === 'desc' ? 'asc' : 'desc';
+      updateRankSortButton();
+      if (db) render(false);
     });
 
 
