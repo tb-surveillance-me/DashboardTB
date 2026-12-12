@@ -16,10 +16,14 @@
     :root {
       --brand-teal: #007376;
       --brand-teal-hover: #005d60;
-      --brand-mint: #16AF97;
-      --brand-emerald: #43B178;
-      --brand-cyan: #06B3BC;
-      --brand-amber: #E4872D;
+      --brand-mint: #16B098;
+      --brand-emerald: #42B278;
+      --brand-cyan: #06B2BE;
+      --brand-amber: #E5872D;
+      --brand-olive: #C3B82B;
+      --brand-lime: #D2DB30;
+      --brand-cream: #F3F8C2;
+      --olive-text: #7c7314;
 
 
       --primary: #007376;
@@ -78,7 +82,7 @@
       --map-bg: #f8fafc;
       --map-border: #cbd5e1;
       --map-empty: #e2e8f0;
-      --map-low: #cceae8;
+      --map-low: #F3F8C2;
 
 
       --overlay-bg: rgba(247, 250, 251, 0.78);
@@ -113,11 +117,12 @@
       --emerald-text: #43B178;
 
 
-      --amber-bg: rgba(228, 135, 45, 0.08);
-      --amber-header: rgba(228, 135, 45, 0.16);
-      --amber-hover: rgba(228, 135, 45, 0.15);
-      --amber-border: rgba(228, 135, 45, 0.35);
+      --amber-bg: rgba(229, 135, 45, 0.08);
+      --amber-header: rgba(229, 135, 45, 0.16);
+      --amber-hover: rgba(229, 135, 45, 0.15);
+      --amber-border: rgba(229, 135, 45, 0.35);
       --amber-text: #fbbf24;
+      --olive-text: #d9cf4a;
 
 
       --danger: #ef4444;
@@ -155,7 +160,7 @@
       --map-bg: #091122;
       --map-border: #334155;
       --map-empty: #1e293b;
-      --map-low: #134e4a;
+      --map-low: #3a4220;
 
 
       --overlay-bg: rgba(2, 6, 23, 0.80);
@@ -1011,8 +1016,7 @@
     }
 
 
-    .kpi-card:nth-child(2),
-    .kpi-card:nth-child(4) {
+    .kpi-card:nth-child(2) {
       border-left-color: var(--brand-cyan);
     }
 
@@ -1022,9 +1026,18 @@
     }
 
 
-    .kpi-card:nth-child(5),
-    .kpi-card:nth-child(6) {
+    .kpi-card:nth-child(4) {
       border-left-color: var(--brand-emerald);
+    }
+
+
+    .kpi-card:nth-child(5) {
+      border-left-color: var(--brand-olive);
+    }
+
+
+    .kpi-card:nth-child(6) {
+      border-left-color: var(--brand-lime);
     }
 
 
@@ -1122,14 +1135,20 @@
     .bar i {
       display: block;
       height: 100%;
-      background: linear-gradient(90deg, var(--brand-cyan), var(--brand-mint), var(--brand-teal));
+      background: var(--brand-teal);
       border-radius: 99px;
       transition: width 0.35s ease;
     }
 
 
-    #target .bar i {
-      background: linear-gradient(90deg, #fbbf24, var(--brand-amber));
+    html.dark .bar i {
+      background: var(--brand-cyan);
+    }
+
+
+    #target .bar i,
+    html.dark #target .bar i {
+      background: var(--brand-amber);
     }
 
 
@@ -1303,10 +1322,10 @@
 
     .map-legend i {
       display: inline-block;
-      width: 105px;
-      height: 8px;
+      width: 135px;
+      height: 9px;
       border-radius: 99px;
-      background: linear-gradient(90deg, var(--map-low), var(--brand-mint), var(--brand-teal));
+      background: linear-gradient(90deg, var(--brand-cream) 0% 20%, var(--brand-lime) 20% 40%, var(--brand-emerald) 40% 60%, var(--brand-mint) 60% 80%, var(--brand-teal) 80% 100%);
       border: 1px solid var(--primary-border);
     }
 
@@ -1461,11 +1480,22 @@
     }
 
 
-    .rank-bar-item.is-top-2 .rank-badge,
+    .rank-bar-item.is-top-2 .rank-badge {
+      background: rgba(22, 176, 152, 0.16);
+      border-color: rgba(22, 176, 152, 0.42);
+      color: var(--brand-teal);
+    }
+
+
+    html.dark .rank-bar-item.is-top-2 .rank-badge {
+      color: var(--brand-mint);
+    }
+
+
     .rank-bar-item.is-top-3 .rank-badge {
-      background: var(--primary-light);
-      border-color: var(--primary-border);
-      color: var(--primary-text);
+      background: rgba(66, 178, 120, 0.16);
+      border-color: rgba(66, 178, 120, 0.42);
+      color: var(--emerald-text);
     }
 
 
@@ -1514,8 +1544,13 @@
       display: block;
       height: 100%;
       border-radius: 99px;
-      background: linear-gradient(90deg, var(--brand-cyan), var(--brand-mint), var(--brand-teal));
+      background: var(--brand-teal);
       transition: width 0.35s ease;
+    }
+
+
+    html.dark .rank-fill {
+      background: var(--brand-mint);
     }
 
 
@@ -1626,12 +1661,17 @@
 
 
     .target-cluster-swatch.is-target {
-      background: linear-gradient(180deg, var(--brand-cyan), var(--brand-teal));
+      background: var(--brand-teal);
+    }
+
+
+    html.dark .target-cluster-swatch.is-target {
+      background: var(--brand-cyan);
     }
 
 
     .target-cluster-swatch.is-actual {
-      background: linear-gradient(180deg, #fbbf24, var(--brand-amber));
+      background: var(--brand-amber);
     }
 
 
@@ -1744,12 +1784,17 @@
 
 
     .clustered-col.is-target {
-      background: linear-gradient(180deg, var(--brand-cyan), var(--brand-teal));
+      background: var(--brand-teal);
+    }
+
+
+    html.dark .clustered-col.is-target {
+      background: var(--brand-cyan);
     }
 
 
     .clustered-col.is-actual {
-      background: linear-gradient(180deg, #fbbf24, var(--brand-amber));
+      background: var(--brand-amber);
     }
 
 
@@ -1866,16 +1911,101 @@
     }
 
 
+    .col-toggles-wrap {
+      margin-bottom: 12px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+
+    .col-toggles-toggle {
+      display: none;
+      width: 100%;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 40px;
+      padding: 9px 12px;
+      background: transparent;
+      border: 0;
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      touch-action: manipulation;
+    }
+
+
+    .col-toggles-toggle:hover {
+      background: var(--surface-hover);
+    }
+
+
+    .col-toggles-toggle-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+
+    .col-toggles-toggle-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+    }
+
+
+    .col-toggles-count {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 7px;
+      border-radius: 99px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--primary-light);
+      color: var(--primary-text);
+      border: 1px solid var(--primary-border);
+      font-variant-numeric: tabular-nums;
+    }
+
+
+    .col-toggles-toggle-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--primary-text);
+      flex-shrink: 0;
+    }
+
+
+    .col-toggles-chevron {
+      width: 16px;
+      height: 16px;
+      transition: transform 0.2s ease;
+    }
+
+
+    .col-toggles-wrap.is-open .col-toggles-chevron {
+      transform: rotate(180deg);
+    }
+
+
     .col-toggles {
       display: grid;
       grid-template-columns: auto repeat(5, minmax(0, 1fr));
       gap: 8px 10px;
       align-items: stretch;
       padding: 12px 14px;
-      margin-bottom: 12px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
     }
 
 
@@ -2318,6 +2448,24 @@
     }
 
 
+    @media (max-width: 768px) {
+      .col-toggles-toggle {
+        display: flex;
+      }
+      .col-toggles {
+        display: none;
+        padding: 10px 12px 12px;
+        border-top: 1px solid var(--border);
+      }
+      .col-toggles-wrap.is-open .col-toggles {
+        display: grid;
+      }
+      .col-toggles-title {
+        display: none;
+      }
+    }
+
+
     @media (max-width: 600px) {
       .brand-title {
         font-size: 15.5px;
@@ -2647,7 +2795,21 @@
           </div>
         </div>
         <p id="tablecount" class="tablecount"></p>
-        <div id="columnToggles" class="col-toggles" aria-label="Tampilkan atau sembunyikan kolom"></div>
+        <div id="columnTogglesWrap" class="col-toggles-wrap">
+          <button id="columnTogglesBtn" type="button" class="col-toggles-toggle" aria-expanded="false" aria-controls="columnToggles">
+            <span class="col-toggles-toggle-left">
+              <span id="colTogglesMobileTitle" class="col-toggles-toggle-label">Kolom Indikator</span>
+              <span id="colTogglesCount" class="col-toggles-count">0/0</span>
+            </span>
+            <span class="col-toggles-toggle-right">
+              <span id="colTogglesActionText">Tampilkan</span>
+              <svg class="col-toggles-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/>
+              </svg>
+            </span>
+          </button>
+          <div id="columnToggles" class="col-toggles" aria-label="Tampilkan atau sembunyikan kolom"></div>
+        </div>
         <div class="scroll" id="table"></div>
       </section>
     </main>
@@ -2748,6 +2910,9 @@
         resetFiltersBtn: 'Reset filter',
         tableCount: n => `${n} wilayah ditampilkan`,
         columnsTitle: 'Kolom:',
+        columnsMobileTitle: 'Kolom Indikator',
+        columnsShow: 'Tampilkan',
+        columnsHide: 'Sembunyikan',
         comboEmpty: 'Tidak ada hasil yang cocok',
         colProvince: 'Provinsi',
         colDistrict: 'Kabupaten/Kota',
@@ -2844,6 +3009,9 @@
         resetFiltersBtn: 'Reset filters',
         tableCount: n => `${n} regions displayed`,
         columnsTitle: 'Columns:',
+        columnsMobileTitle: 'Indicator Columns',
+        columnsShow: 'Show',
+        columnsHide: 'Hide',
         comboEmpty: 'No matching results',
         colProvince: 'Province',
         colDistrict: 'District/City',
@@ -3039,6 +3207,7 @@
       $('search').placeholder = tr.searchPlaceholder;
       $('search').setAttribute('aria-label', tr.searchAria);
       $('resetFilters').textContent = tr.resetFiltersBtn;
+      updateColumnTogglesHeader();
       updateLangButtons();
     }
 
@@ -3546,6 +3715,37 @@
     }
 
 
+    let colTogglesMobileOpen = false;
+
+
+    function updateColumnTogglesHeader() {
+      const tr = tStr();
+      const wrap = $('columnTogglesWrap');
+      const btn = $('columnTogglesBtn');
+      const titleEl = $('colTogglesMobileTitle');
+      const countEl = $('colTogglesCount');
+      const actionEl = $('colTogglesActionText');
+      if (wrap) wrap.classList.toggle('is-open', colTogglesMobileOpen);
+      if (btn) btn.setAttribute('aria-expanded', colTogglesMobileOpen ? 'true' : 'false');
+      if (titleEl) titleEl.textContent = tr.columnsMobileTitle;
+      if (actionEl) actionEl.textContent = colTogglesMobileOpen ? tr.columnsHide : tr.columnsShow;
+      if (countEl && tableRows.length) {
+        const total = Math.max(0, tableRows[0].length - 2);
+        let visible = 0;
+        for (let i = 2; i < tableRows[0].length; i++) {
+          if (!hiddenColumns.has(i)) visible++;
+        }
+        countEl.textContent = `${visible}/${total}`;
+      }
+    }
+
+
+    $('columnTogglesBtn')?.addEventListener('click', () => {
+      colTogglesMobileOpen = !colTogglesMobileOpen;
+      updateColumnTogglesHeader();
+    });
+
+
     function renderColumnToggles() {
       if (!tableRows.length) return;
       const headers = tableRows[0];
@@ -3568,6 +3768,7 @@
             '</label>' +
           '</div>';
         }).join('');
+      updateColumnTogglesHeader();
     }
 
 
@@ -3577,6 +3778,7 @@
       const colIdx = Number(cb.dataset.colIdx);
       if (!cb.checked) hiddenColumns.add(colIdx);
       else hiddenColumns.delete(colIdx);
+      updateColumnTogglesHeader();
       drawTable();
     });
 
@@ -4103,7 +4305,7 @@
       layer.setStyle(feat => {
         const k = currentMatchFn(feat);
         const selected = isFeatureSelected(k, selectedProv);
-        const style = { color: selected ? '#E4872D' : borderDefault, weight: selected ? 3 : 1 };
+        const style = { color: selected ? '#E5872D' : borderDefault, weight: selected ? 3 : 1 };
         if (currentColorFn && currentValsMap) {
           style.fillColor = currentColorFn(currentValsMap.get(k));
         }
@@ -4359,7 +4561,15 @@
         const vals = new Map(grouped.map(x => [x.name, values(x.a, f)[mi]]));
         const nums = [...vals.values()].filter(Number.isFinite);
         const max = Math.max(0, ...nums) || 1;
-        const color = v => v == null ? (cssVar('--map-empty') || '#e2e8f0') : v / max > 0.66 ? '#007376' : v / max > 0.33 ? '#16AF97' : (cssVar('--map-low') || '#cceae8');
+        const color = v => {
+          if (v == null || v <= 0) return cssVar('--map-empty') || '#e2e8f0';
+          const ratio = v / max;
+          if (ratio > 0.80) return '#007376';
+          if (ratio > 0.60) return '#16B098';
+          if (ratio > 0.40) return '#42B278';
+          if (ratio > 0.20) return '#D2DB30';
+          return '#F3F8C2';
+        };
 
 
         currentValsMap = vals;
@@ -4379,7 +4589,7 @@
             return {
               fillColor: color(vals.get(n)),
               fillOpacity: 0.88,
-              color: selected ? '#E4872D' : borderDefault,
+              color: selected ? '#E5872D' : borderDefault,
               weight: selected ? 3 : 1
             };
           },
