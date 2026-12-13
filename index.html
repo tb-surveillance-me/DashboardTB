@@ -799,6 +799,7 @@
       position: relative;
       display: flex;
       align-items: center;
+      width: 100%;
     }
 
 
@@ -1843,7 +1844,7 @@
     .tabletop {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: 14px;
       flex-wrap: wrap;
     }
@@ -1860,18 +1861,63 @@
     }
 
 
+    .tabletop-controls {
+      margin-left: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      max-width: 100%;
+    }
+
+
+    .table-group-control {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      max-width: 100%;
+    }
+
+
+    .table-group-label {
+      font-weight: 600;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      white-space: nowrap;
+      text-align: right;
+      margin: 0;
+    }
+
+
+    .table-group-control .combo {
+      width: 175px;
+      flex: 0 0 175px;
+    }
+
+
+    .table-group-control .combo-input {
+      width: 100%;
+      padding-right: 30px;
+      cursor: pointer;
+    }
+
+
     .table-actions {
       display: flex;
       align-items: center;
+      justify-content: flex-end;
       gap: 8px;
-      flex: 0 1 390px;
       max-width: 100%;
     }
 
 
     .table-actions .search-input {
-      flex: 1 1 auto;
-      min-width: 170px;
+      width: 210px;
+      flex: 0 1 210px;
+      min-width: 150px;
       min-height: 36px;
     }
 
@@ -2477,10 +2523,26 @@
       .page-shell {
         padding: 12px;
       }
+      .tabletop-controls {
+        margin-left: 0;
+        width: 100%;
+        align-items: stretch;
+      }
+      .table-group-control {
+        width: 100%;
+        justify-content: flex-end;
+      }
+      .table-group-control .combo {
+        flex: 1 1 auto;
+        width: auto;
+      }
       .table-actions {
-        flex: 1 1 100%;
+        width: 100%;
+        justify-content: flex-end;
       }
       .table-actions .search-input {
+        flex: 1 1 auto;
+        width: auto;
         min-width: 0;
       }
       .kpi-card.highlight {
@@ -2789,9 +2851,21 @@
             <h2 id="tableHeading" class="panel-title">Rincian wilayah</h2>
             <small id="tableSubheading" class="table-sub">Klik judul kolom untuk mengurutkan data.</small>
           </div>
-          <div class="table-actions">
-            <input id="search" class="search-input" type="search" placeholder="Cari provinsi / kabupaten..." aria-label="Cari wilayah">
-            <button id="resetFilters" type="button">Reset filter</button>
+          <div class="tabletop-controls">
+            <div class="table-group-control">
+              <label id="tableGroupLabel" for="tableGroupInput" class="table-group-label">Kelompokkan :</label>
+              <div class="combo" id="tableGroupCombo">
+                <div class="combo-control">
+                  <input id="tableGroupInput" class="combo-input" type="text" size="1" readonly autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-label="Kelompokkan rincian wilayah">
+                  <svg class="combo-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+                </div>
+                <div class="combo-menu" role="listbox"></div>
+              </div>
+            </div>
+            <div class="table-actions">
+              <input id="search" class="search-input" type="search" placeholder="Cari provinsi / kabupaten..." aria-label="Cari wilayah">
+              <button id="resetFilters" type="button">Reset filter</button>
+            </div>
           </div>
         </div>
         <p id="tablecount" class="tablecount"></p>
@@ -2905,6 +2979,10 @@
         clusterTooltipPct: 'Capaian',
         tableHeading: 'Rincian wilayah',
         tableSubheading: 'Klik judul kolom untuk mengurutkan data.',
+        tableGroupLabel: 'Kelompokkan :',
+        tableGroupAria: 'Kelompokkan rincian wilayah',
+        tableGroupOptProvince: 'Provinsi',
+        tableGroupOptDistrict: 'Kabupaten/Kota',
         searchPlaceholder: 'Cari provinsi / kabupaten...',
         searchAria: 'Cari wilayah',
         resetFiltersBtn: 'Reset filter',
@@ -3004,6 +3082,10 @@
         clusterTooltipPct: 'Achievement',
         tableHeading: 'Regional breakdown',
         tableSubheading: 'Click column headers to sort data.',
+        tableGroupLabel: 'Group by :',
+        tableGroupAria: 'Group regional breakdown table',
+        tableGroupOptProvince: 'Province',
+        tableGroupOptDistrict: 'District/City',
         searchPlaceholder: 'Search province / district...',
         searchAria: 'Search region',
         resetFiltersBtn: 'Reset filters',
@@ -3042,7 +3124,7 @@
     const tStr = () => I18N[currentLang];
 
 
-    let db, relationRows = [], exportRows = [], tableRows = [], tableShortHeaders = [], hiddenColumns = new Set(), sortColIdx = 0, sortDir = 1;
+    let db, relationRows = [], exportRows = [], tableRows = [], tableShortHeaders = [], tableGroupBy = 'district', tableTextColCount = 2, hiddenColumns = new Set(), sortColIdx = 0, sortDir = 1;
     let rankSort = 'desc', targetClusterSortBy = 'target', targetClusterSortDir = 'desc';
     let clickedProvince = null, clickedDistrict = null;
     let leafletMap, layer, currentMatchFn, currentColorFn, currentValsMap, currentFitBounds = null, mapResizeObserver = null, boundaryCache = {}, pending = {}, mapRun = 0, lastExtent = '';
@@ -3204,6 +3286,8 @@
       updateTargetClusterSortButton();
       $('tableHeading').textContent = tr.tableHeading;
       $('tableSubheading').textContent = tr.tableSubheading;
+      if ($('tableGroupLabel')) $('tableGroupLabel').textContent = tr.tableGroupLabel;
+      if ($('tableGroupInput')) $('tableGroupInput').setAttribute('aria-label', tr.tableGroupAria);
       $('search').placeholder = tr.searchPlaceholder;
       $('search').setAttribute('aria-label', tr.searchAria);
       $('resetFilters').textContent = tr.resetFiltersBtn;
@@ -3365,7 +3449,7 @@
           if (!isOpen) { openMenu(true); return; }
           if (opts.length) {
             activeIndex = (activeIndex + (e.key === 'ArrowDown' ? 1 : opts.length - 1)) % opts.length;
-            renderMenu(input.value === getSelected().label ? '' : input.value);
+            renderMenu((input.readOnly || input.value === getSelected().label) ? '' : input.value);
             menu.querySelector('.combo-option.active')?.scrollIntoView({ block: 'nearest' });
           }
         } else if (e.key === 'Enter' && isOpen && opts.length) {
@@ -3422,6 +3506,29 @@
     });
     const groupSelect = createSearchableSelect('groupCombo', () => { metrics(); render(false); });
     const metricSelect = createSearchableSelect('metricCombo', () => render(false));
+    const tableGroupSelect = createSearchableSelect('tableGroupCombo', val => {
+      const prevTextCols = tableTextColCount;
+      tableGroupBy = val === 'province' ? 'province' : 'district';
+      const nextTextCols = tableGroupBy === 'province' ? 1 : 2;
+      if (sortColIdx >= prevTextCols) {
+        sortColIdx = sortColIdx - prevTextCols + nextTextCols;
+      } else if (sortColIdx >= nextTextCols) {
+        sortColIdx = 0;
+        sortDir = 1;
+      }
+      if (!db) return;
+      const tr = tStr();
+      const p = provinceSelect.value;
+      const d = districtSelect.value;
+      const g = groupSelect.value;
+      const f = defs[g];
+      const rows = db.data.filter(r => (!p || r.p === p) && (!d || r.d === d));
+      const labels = [...f.labels, ...tr.derivedMetrics];
+      const shortLabels = [...tr.shortTableLabels[g], ...tr.shortDerivedMetrics];
+      buildBreakdownTableData(rows, g, f, labels, shortLabels, tr);
+      renderColumnToggles();
+      drawTable();
+    });
 
 
     function populateGroupOptions() {
@@ -3436,7 +3543,19 @@
     }
 
 
+    function populateTableGroupOptions() {
+      const tr = tStr();
+      const cur = tableGroupSelect.value || 'district';
+      tableGroupSelect.setOptions([
+        { value: 'district', label: tr.tableGroupOptDistrict },
+        { value: 'province', label: tr.tableGroupOptProvince }
+      ]);
+      tableGroupSelect.value = cur;
+    }
+
+
     populateGroupOptions();
+    populateTableGroupOptions();
 
 
     const PROVINCE_ORDER = [
@@ -3653,6 +3772,8 @@
       groupSelect.value = 't';
       metrics();
       $('search').value = '';
+      tableGroupBy = 'district';
+      tableGroupSelect.value = 'district';
       hiddenColumns.clear();
       sortColIdx = 0;
       sortDir = 1;
@@ -3707,8 +3828,7 @@
       renderTargetClusteredChart(p);
 
 
-      tableRows = [[tr.colProvince, tr.colDistrict, ...labels], ...rows.map(r => [r.p, r.d, ...values(r[g], f)])];
-      tableShortHeaders = [tr.colProvince, tr.colDistrict, ...shortLabels];
+      buildBreakdownTableData(rows, g, f, labels, shortLabels, tr);
       renderColumnToggles();
       drawTable();
       return drawMap(forceMap);
@@ -3716,6 +3836,26 @@
 
 
     let colTogglesMobileOpen = false;
+
+
+    function buildBreakdownTableData(rows, g, f, labels, shortLabels, tr) {
+      if (tableGroupBy === 'province') {
+        tableTextColCount = 1;
+        const groupedProvs = groupRows(rows, 'p', g);
+        tableRows = [
+          [tr.colProvince, ...labels],
+          ...groupedProvs.map(x => [x.name, ...values(x.a, f)])
+        ];
+        tableShortHeaders = [tr.colProvince, ...shortLabels];
+      } else {
+        tableTextColCount = 2;
+        tableRows = [
+          [tr.colProvince, tr.colDistrict, ...labels],
+          ...rows.map(r => [r.p, r.d, ...values(r[g], f)])
+        ];
+        tableShortHeaders = [tr.colProvince, tr.colDistrict, ...shortLabels];
+      }
+    }
 
 
     function updateColumnTogglesHeader() {
@@ -3730,10 +3870,10 @@
       if (titleEl) titleEl.textContent = tr.columnsMobileTitle;
       if (actionEl) actionEl.textContent = colTogglesMobileOpen ? tr.columnsHide : tr.columnsShow;
       if (countEl && tableRows.length) {
-        const total = Math.max(0, tableRows[0].length - 2);
+        const total = Math.max(0, tableRows[0].length - tableTextColCount);
         let visible = 0;
-        for (let i = 2; i < tableRows[0].length; i++) {
-          if (!hiddenColumns.has(i)) visible++;
+        for (let m = 0; m < total; m++) {
+          if (!hiddenColumns.has(m)) visible++;
         }
         countEl.textContent = `${visible}/${total}`;
       }
@@ -3749,19 +3889,18 @@
     function renderColumnToggles() {
       if (!tableRows.length) return;
       const headers = tableRows[0];
-      const metricCols = headers.slice(2);
+      const metricCols = headers.slice(tableTextColCount);
       const splitIndex = Math.ceil(metricCols.length / 2);
 
 
       $('columnToggles').innerHTML =
         '<span class="col-toggles-title">' + esc(tStr().columnsTitle) + '</span>' +
-        metricCols.map((h, idx) => {
-          const colIdx = idx + 2;
-          const row = idx < splitIndex ? 1 : 2;
-          const col = (idx < splitIndex ? idx : idx - splitIndex) + 2;
-          const inputId = 'col-cbx-' + colIdx;
+        metricCols.map((h, metricIdx) => {
+          const row = metricIdx < splitIndex ? 1 : 2;
+          const col = (metricIdx < splitIndex ? metricIdx : metricIdx - splitIndex) + 2;
+          const inputId = 'col-cbx-' + metricIdx;
           return '<div class="checkbox-wrapper-15" style="grid-row:' + row + ';grid-column:' + col + '">' +
-            '<input class="inp-cbx" id="' + inputId + '" type="checkbox" data-col-idx="' + colIdx + '"' + (!hiddenColumns.has(colIdx) ? ' checked' : '') + '>' +
+            '<input class="inp-cbx" id="' + inputId + '" type="checkbox" data-metric-idx="' + metricIdx + '"' + (!hiddenColumns.has(metricIdx) ? ' checked' : '') + '>' +
             '<label class="cbx" for="' + inputId + '">' +
               '<span><svg viewBox="0 0 12 9"><polyline points="1 5 4 8 11 1"></polyline></svg></span>' +
               '<span>' + esc(h) + '</span>' +
@@ -3773,11 +3912,11 @@
 
 
     $('columnToggles').addEventListener('change', e => {
-      const cb = e.target.closest('input.inp-cbx[data-col-idx]');
+      const cb = e.target.closest('input.inp-cbx[data-metric-idx]');
       if (!cb || !tableRows.length) return;
-      const colIdx = Number(cb.dataset.colIdx);
-      if (!cb.checked) hiddenColumns.add(colIdx);
-      else hiddenColumns.delete(colIdx);
+      const metricIdx = Number(cb.dataset.metricIdx);
+      if (!cb.checked) hiddenColumns.add(metricIdx);
+      else hiddenColumns.delete(metricIdx);
       updateColumnTogglesHeader();
       drawTable();
     });
@@ -3827,11 +3966,12 @@
 
     function drawTable() {
       if (!tableRows.length) return;
+      const textCols = tableTextColCount;
       const fullHeaders = tableRows[0];
       const displayHeaders = tableShortHeaders.length === fullHeaders.length ? tableShortHeaders : fullHeaders;
       const visibleIndices = fullHeaders
         .map((h, i) => ({ h, i }))
-        .filter(({ i }) => i < 2 || !hiddenColumns.has(i))
+        .filter(({ i }) => i < textCols || !hiddenColumns.has(i - textCols))
         .map(({ i }) => i);
 
 
@@ -3839,21 +3979,21 @@
 
 
       let col = sortColIdx;
-      if (col < 0 || col >= fullHeaders.length || (col >= 2 && hiddenColumns.has(col))) {
+      if (col < 0 || col >= fullHeaders.length || (col >= textCols && hiddenColumns.has(col - textCols))) {
         col = visibleIndices[0];
         sortColIdx = col;
-        sortDir = col < 2 ? 1 : -1;
+        sortDir = col < textCols ? 1 : -1;
       }
 
 
       const locale = currentLang === 'en' ? 'en' : 'id';
       const q = $('search').value.trim().toLocaleLowerCase(locale);
-      const rows = tableRows.slice(1).filter(r => r.slice(0, 2).some(x => String(x).toLocaleLowerCase(locale).includes(q)));
+      const rows = tableRows.slice(1).filter(r => r.slice(0, textCols).some(x => String(x).toLocaleLowerCase(locale).includes(q)));
       rows.sort((a, b) => {
         const x = a[col], y = b[col];
         if (x == null) return y == null ? 0 : 1;
         if (y == null) return -1;
-        return sortDir * (col < 2 ? String(x).localeCompare(String(y), locale, { numeric: true }) : x - y);
+        return sortDir * (col < textCols ? String(x).localeCompare(String(y), locale, { numeric: true }) : x - y);
       });
 
 
@@ -3869,16 +4009,16 @@
         visibleIndices.map(i => {
           const shortLabel = displayHeaders[i];
           const fullLabel = fullHeaders[i];
-          const cls = [i < 2 ? 'col-text' : '', i === 0 ? 'sticky-col-1' : ''].filter(Boolean).join(' ');
+          const cls = [i < textCols ? 'col-text' : '', i === 0 ? 'sticky-col-1' : ''].filter(Boolean).join(' ');
           const clsAttr = cls ? ' class="' + cls + '"' : '';
           const formattedHeader = esc(shortLabel).replace(/\//g, '/<wbr>');
           return '<th' + clsAttr + ' aria-sort="' + (i === col ? (sortDir === 1 ? 'ascending' : 'descending') : 'none') + '"><button class="sort" data-col="' + i + '" title="' + esc(fullLabel) + '"><span class="th-label">' + formattedHeader + '</span> <span>' + (i === col ? (sortDir === 1 ? '▲' : '▼') : '⇅') + '</span></button></th>';
         }).join('') +
         '</tr></thead><tbody>' +
         rows.map(r => '<tr>' + visibleIndices.map(i => {
-          const cls = [i < 2 ? 'col-text' : '', i === 0 ? 'sticky-col-1' : ''].filter(Boolean).join(' ');
+          const cls = [i < textCols ? 'col-text' : '', i === 0 ? 'sticky-col-1' : ''].filter(Boolean).join(' ');
           const clsAttr = cls ? ' class="' + cls + '"' : '';
-          return '<td' + clsAttr + '>' + esc(i < 2 ? r[i] : fmt(r[i])) + '</td>';
+          return '<td' + clsAttr + '>' + esc(i < textCols ? r[i] : fmt(r[i])) + '</td>';
         }).join('') + '</tr>').join('') +
         '</tbody></table>';
     }
@@ -3889,7 +4029,7 @@
       if (!b) return;
       const clickedCol = Number(b.dataset.col);
       if (sortColIdx === clickedCol) sortDir *= -1;
-      else { sortColIdx = clickedCol; sortDir = clickedCol < 2 ? 1 : -1; }
+      else { sortColIdx = clickedCol; sortDir = clickedCol < tableTextColCount ? 1 : -1; }
       drawTable();
     });
     $('search').addEventListener('input', drawTable);
@@ -4071,6 +4211,7 @@
       localStorage.setItem('tb_ckg_lang', currentLang);
       applyStaticTranslations();
       populateGroupOptions();
+      populateTableGroupOptions();
       if (db) {
         const curProv = provinceSelect.value;
         const curDist = districtSelect.value;
